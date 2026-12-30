@@ -55,8 +55,45 @@ To run only the dependency-free baseline tests, use
 and repeat with `-p test_contract.py`.
 
 This API is a local, synthetic-data demo, not a production service. It has no
-authentication, request-body size enforcement, persistence or rate limiting;
+authentication, request-body size enforcement or rate limiting;
 do not expose it publicly or submit real customer data.
+
+## Optional database-backed demo
+
+The API remains stateless unless `SUPPORT_DATABASE_URL` is set before starting
+Uvicorn. Use a dedicated, disposable demo database only. Startup creates the
+classification table if needed; this is not a migrations system.
+
+For a local SQLite demo, set the environment variable in PowerShell:
+
+```powershell
+$env:SUPPORT_DATABASE_URL = "sqlite:///./support-demo.sqlite"
+python -m uvicorn support_automation.api:app --host 127.0.0.1 --port 8000
+```
+
+For PostgreSQL, create a separate demo database and set the environment
+variable to its SQLAlchemy URL (`postgresql+psycopg://USER:PASSWORD@HOST:5432/DBNAME`).
+Supply your own credentials locally; never commit them. In bash use
+`export SUPPORT_DATABASE_URL=...` instead of the PowerShell assignment.
+
+POST the same synthetic ticket as before, then use Swagger UI or
+`GET /tickets/classification?ticket_id=T-100` to retrieve the stored routing
+result, even after a server restart. Only the ID and classification fields
+are persisted, not the message body. Reusing an existing ID returns 409;
+unknown IDs return 404; unavailable storage returns 503.
+Without a database URL, POST remains stateless and retrieval returns 503.
+
+Run all API tests as above (the new persistence tests default to temporary
+SQLite files). To exercise the same persistence tests on a **disposable**
+PostgreSQL test database, set `SUPPORT_TEST_DATABASE_URL` to its URL and run:
+
+```sh
+python -m unittest discover -s support_automation/tests -p test_persistence_api.py -v
+```
+
+The tests insert synthetic records and do not clean up PostgreSQL records.
+Never point them at a production database. Live PostgreSQL verification is
+pending; SQLite integration is tested. Do not publish or expose the API.
 
 ## JSON contract
 
@@ -76,8 +113,8 @@ and a short explanation. The message body is not echoed.
   category can be wrong; do not use it for unsupervised production decisions.
 - Only synthetic examples are included. Do not use real account numbers,
   credentials, customer messages or other private data in examples or commits.
-- FastAPI exposes the same deterministic router. n8n, database and LLM
-  integration are separate future milestones, not implemented features.
+- FastAPI exposes the same deterministic router and optional SQLAlchemy
+  persistence. Live PostgreSQL verification, n8n and LLM integration remain pending.
 
 The initial implementation, API extension and tests were AI-assisted. Review and independent
 contributions should be attributed as they occur.

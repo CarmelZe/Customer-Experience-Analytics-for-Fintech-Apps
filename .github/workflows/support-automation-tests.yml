@@ -1,0 +1,51 @@
+name: Support automation tests
+
+on:
+  pull_request:
+    paths:
+      - 'support_automation/**'
+      - '.github/workflows/support-automation-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'support_automation/**'
+      - '.github/workflows/support-automation-tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: demo
+          # Disposable CI-only database; not a real credential.
+          POSTGRES_PASSWORD: demo-test-only
+          POSTGRES_DB: support_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U demo -d support_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r support_automation/requirements-api.txt
+      - name: SQLite and core regression tests
+        run: |
+          python -m unittest discover -s support_automation/tests -v
+          python -m unittest discover -s support_automation/storage_demo -v
+      - name: PostgreSQL API integration tests
+        env:
+          SUPPORT_TEST_DATABASE_URL: postgresql+psycopg://demo:demo-test-only@localhost:5432/support_test
+        run: python -m unittest discover -s support_automation/tests -p test_persistence_api.py -v
