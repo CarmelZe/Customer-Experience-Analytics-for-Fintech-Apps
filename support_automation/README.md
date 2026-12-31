@@ -92,8 +92,41 @@ python -m unittest discover -s support_automation/tests -p test_persistence_api.
 ```
 
 The tests insert synthetic records and do not clean up PostgreSQL records.
-Never point them at a production database. Live PostgreSQL verification is
-pending; SQLite integration is tested. Do not publish or expose the API.
+Never point them at a production database. SQLite and PostgreSQL 16 integration tests passed in GitHub Actions
+([CI run](https://github.com/CarmelZe/Customer-Experience-Analytics-for-Fintech-Apps/actions/runs/52714741859)). Do not publish or expose the API.
+
+## n8n workflow demo
+
+Import [support-triage.json](n8n/support-triage.json) into a local n8n instance
+using the workflow editor's JSON import option. The workflow is inactive and
+uses a manual trigger; it does not expose a webhook or contact real customers.
+
+1. Start the FastAPI service on your machine using the local HTTP API setup above.
+2. Start n8n on the same machine and import the JSON file.
+3. Run the workflow manually. The default synthetic message is
+   `Unauthorized payment`; the expected terminal node is Human Review Suggestion.
+4. Change the message in Synthetic Ticket to `Refund requested` and run again.
+   The expected terminal node is Routine Queue Suggestion with queue `payments`.
+5. Inspect the last node's output for the API result and `workflow_outcome`.
+
+The HTTP Request node posts exactly the ticket ID and synthetic message to
+the local API. The ticket ID is generated from the current timestamp. The IF
+node follows the API's boolean human-review flag; both branches return a
+routing suggestion only, without sending notifications or performing actions.
+Failed HTTP responses stop execution; no automatic retries are configured.
+The demo works with the stateless API or the optional database configuration.
+
+The default address assumes n8n and FastAPI run directly on the same host.
+A containerized n8n instance has a different network namespace; configure a
+private address reachable from that container if needed. Do not expose the
+unauthenticated API publicly. Never submit real customer data or credentials.
+
+Run the Python workflow contract checks with the standard test suite:
+`python -m unittest discover -s support_automation/tests -p test_n8n_workflow.py -v`.
+These check JSON structure, connections and the real API contract; they are
+not proof that n8n has imported or executed the workflow.
+See the official [n8n import guide](https://docs.n8n.io/workflows/export-import/)
+and [HTTP Request node guide](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/).
 
 ## JSON contract
 
@@ -114,7 +147,7 @@ and a short explanation. The message body is not echoed.
 - Only synthetic examples are included. Do not use real account numbers,
   credentials, customer messages or other private data in examples or commits.
 - FastAPI exposes the same deterministic router and optional SQLAlchemy
-  persistence. Live PostgreSQL verification, n8n and LLM integration remain pending.
+  persistence. The n8n demo consumes this API; LLM integration remains pending.
 
 The initial implementation, API extension and tests were AI-assisted. Review and independent
 contributions should be attributed as they occur.
