@@ -125,6 +125,22 @@ Run the Python workflow contract checks with the standard test suite:
 `python -m unittest discover -s support_automation/tests -p test_n8n_workflow.py -v`.
 These check JSON structure, connections and the real API contract; they are
 not proof that n8n has imported or executed the workflow.
+
+For an actual end-to-end smoke test, use Docker Engine on Linux and the API
+dependencies above, then run from the repository root:
+
+```sh
+python -m support_automation.n8n.smoke_test
+```
+
+The harness starts a loopback-only FastAPI server with a temporary SQLite
+database, imports the exported workflow into a disposable pinned n8n container,
+and executes three synthetic cases (security, refund, unclassified). It checks
+the chosen terminal node, routing fields and the persisted database record.
+The same command runs in GitHub Actions as a separate n8n-smoke job. The test
+requires port 8000 to be free and Docker host networking on Linux; no production
+credentials, external notifications or real tickets are used. The workflow
+remains inactive. Only a passing n8n-smoke job confirms actual runtime execution.
 See the official [n8n import guide](https://docs.n8n.io/workflows/export-import/)
 and [HTTP Request node guide](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/).
 

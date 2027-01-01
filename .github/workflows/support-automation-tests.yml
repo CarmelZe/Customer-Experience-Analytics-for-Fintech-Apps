@@ -49,3 +49,17 @@ jobs:
         env:
           SUPPORT_TEST_DATABASE_URL: postgresql+psycopg://demo:demo-test-only@localhost:5432/support_test
         run: python -m unittest discover -s support_automation/tests -p test_persistence_api.py -v
+
+  n8n-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r support_automation/requirements-api.txt
+      - name: Import and execute n8n workflow against FastAPI
+        run: python -m support_automation.n8n.smoke_test
