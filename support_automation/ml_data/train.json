@@ -1,0 +1,194 @@
+[
+  {
+    "category": "security",
+    "message": "Someone used my card without permission"
+  },
+  {
+    "category": "security",
+    "message": "My card was stolen and money disappeared"
+  },
+  {
+    "category": "security",
+    "message": "I noticed a suspicious transaction on my statement"
+  },
+  {
+    "category": "security",
+    "message": "A stranger accessed my wallet and moved money"
+  },
+  {
+    "category": "security",
+    "message": "My account was hacked overnight"
+  },
+  {
+    "category": "security",
+    "message": "I see purchases I never made"
+  },
+  {
+    "category": "security",
+    "message": "Someone compromised my banking credentials"
+  },
+  {
+    "category": "security",
+    "message": "My card details were exposed to a scammer"
+  },
+  {
+    "category": "security",
+    "message": "Money vanished from my balance without consent"
+  },
+  {
+    "category": "security",
+    "message": "I suspect identity theft and suspicious activity"
+  },
+  {
+    "category": "security",
+    "message": "Unknown person emptied my wallet"
+  },
+  {
+    "category": "security",
+    "message": "I received a fraud alert for an unfamiliar purchase"
+  },
+  {
+    "category": "payment",
+    "message": "My refund has not arrived in my bank"
+  },
+  {
+    "category": "payment",
+    "message": "The merchant charged me twice for one purchase"
+  },
+  {
+    "category": "payment",
+    "message": "My bank transfer is still pending"
+  },
+  {
+    "category": "payment",
+    "message": "Payment failed but my balance decreased"
+  },
+  {
+    "category": "payment",
+    "message": "I sent money and the recipient has not received it"
+  },
+  {
+    "category": "payment",
+    "message": "The transaction is declined at checkout"
+  },
+  {
+    "category": "payment",
+    "message": "I need a reversal for a duplicate charge"
+  },
+  {
+    "category": "payment",
+    "message": "The amount deducted was incorrect"
+  },
+  {
+    "category": "payment",
+    "message": "My purchase reimbursement is taking too long"
+  },
+  {
+    "category": "payment",
+    "message": "The recipient is waiting for their funds"
+  },
+  {
+    "category": "payment",
+    "message": "The withdrawal is delayed and not completed"
+  },
+  {
+    "category": "payment",
+    "message": "I want to dispute a duplicate billing amount"
+  },
+  {
+    "category": "account_access",
+    "message": "I forgot my password and cannot sign in"
+  },
+  {
+    "category": "account_access",
+    "message": "My account is locked out after several attempts"
+  },
+  {
+    "category": "account_access",
+    "message": "The verification code never arrives on my phone"
+  },
+  {
+    "category": "account_access",
+    "message": "I cannot access my profile because the prompt fails"
+  },
+  {
+    "category": "account_access",
+    "message": "My credentials are rejected when opening the app"
+  },
+  {
+    "category": "account_access",
+    "message": "The login screen keeps returning an error"
+  },
+  {
+    "category": "account_access",
+    "message": "I need to recover access to my account"
+  },
+  {
+    "category": "account_access",
+    "message": "My authentication code has expired"
+  },
+  {
+    "category": "account_access",
+    "message": "I cannot get past the verification screen"
+  },
+  {
+    "category": "account_access",
+    "message": "My registered email needs updating to regain access"
+  },
+  {
+    "category": "account_access",
+    "message": "My biometric authentication fails every time"
+  },
+  {
+    "category": "account_access",
+    "message": "The app will not let me enter my account"
+  },
+  {
+    "category": "unclassified",
+    "message": "Hello I have a general question"
+  },
+  {
+    "category": "unclassified",
+    "message": "Where can I find your opening hours"
+  },
+  {
+    "category": "unclassified",
+    "message": "Please help me understand your services"
+  },
+  {
+    "category": "unclassified",
+    "message": "I want information about your branch locations"
+  },
+  {
+    "category": "unclassified",
+    "message": "Can you send me a brochure about the app"
+  },
+  {
+    "category": "unclassified",
+    "message": "What are the available support options"
+  },
+  {
+    "category": "unclassified",
+    "message": "I have feedback about the new design"
+  },
+  {
+    "category": "unclassified",
+    "message": "How do I contact customer care"
+  },
+  {
+    "category": "unclassified",
+    "message": "I would like to speak to an agent"
+  },
+  {
+    "category": "unclassified",
+    "message": "Please explain the terms of your service"
+  },
+  {
+    "category": "unclassified",
+    "message": "Can you tell me more about your company"
+  },
+  {
+    "category": "unclassified",
+    "message": "I have a question about your business hours"
+  }
+]

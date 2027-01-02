@@ -144,6 +144,34 @@ remains inactive. Only a passing n8n-smoke job confirms actual runtime execution
 See the official [n8n import guide](https://docs.n8n.io/workflows/export-import/)
 and [HTTP Request node guide](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/).
 
+## Optional local ML classification
+
+An independent, supervised machine-learning model (multinomial naive Bayes)
+learns English ticket categories from 48 hand-authored synthetic examples.
+No paid provider, API key, downloaded model, or external request is needed.
+The default rule-based API, persistence and n8n workflow remain unchanged.
+
+```sh
+python -m support_automation.ml_classifier
+curl -X POST http://127.0.0.1:8000/tickets/triage/assist -H "Content-Type: application/json" -d '{"ticket_id":"ML-1","message":"The reimbursement for my purchase is delayed"}'
+```
+
+The report measures predictions on the separate 16-example synthetic holdout,
+including abstentions and per-category raw accuracy counts. It is a
+small demonstration; examples are authored in the same domain and share words
+and phrasing with training data. It is not evidence of performance on real
+customer traffic.
+The endpoint returns the baseline, learned model label and model-relative
+score (not calibrated confidence), known vocabulary count, and an advisory
+category. It abstains when evidence is weak (fewer than two distinct known
+terms or score below 0.65); known rule categories and conflicting rules take
+precedence. Every advisory result requires manual review, irrespective of score.
+The endpoint does not persist results, send messages, or route tickets.
+
+The datasets are synthetic and intentionally limited; the model is English-only
+and cannot reliably understand intent, negation or context. Do not use it
+to make decisions about real accounts. An LLM-based comparison remains future work.
+
 ## JSON contract
 
 Input: exactly two non-blank string fields, `ticket_id` (up to 100 characters)
@@ -163,7 +191,8 @@ and a short explanation. The message body is not echoed.
 - Only synthetic examples are included. Do not use real account numbers,
   credentials, customer messages or other private data in examples or commits.
 - FastAPI exposes the same deterministic router and optional SQLAlchemy
-  persistence. The n8n demo consumes this API; LLM integration remains pending.
+  persistence. The n8n demo consumes this API; the optional local ML advisory endpoint is separate.
+  LLM integration remains pending.
 
 The initial implementation, API extension and tests were AI-assisted. Review and independent
 contributions should be attributed as they occur.
