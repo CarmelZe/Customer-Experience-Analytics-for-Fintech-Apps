@@ -1,0 +1,66 @@
+[
+  {
+    "category": "security",
+    "message": "I see unfamiliar purchases on my card"
+  },
+  {
+    "category": "security",
+    "message": "Someone moved money from my wallet without consent"
+  },
+  {
+    "category": "security",
+    "message": "A stranger accessed my banking credentials"
+  },
+  {
+    "category": "security",
+    "message": "My money vanished and I suspect identity theft"
+  },
+  {
+    "category": "payment",
+    "message": "The reimbursement for my purchase is delayed"
+  },
+  {
+    "category": "payment",
+    "message": "The recipient has not received the funds I sent"
+  },
+  {
+    "category": "payment",
+    "message": "My balance decreased after a failed checkout"
+  },
+  {
+    "category": "payment",
+    "message": "The merchant deducted the amount twice"
+  },
+  {
+    "category": "account_access",
+    "message": "The authentication code on my phone has expired"
+  },
+  {
+    "category": "account_access",
+    "message": "I cannot get past the screen to access my profile"
+  },
+  {
+    "category": "account_access",
+    "message": "My credentials are rejected by the app"
+  },
+  {
+    "category": "account_access",
+    "message": "I need to regain access using my registered email"
+  },
+  {
+    "category": "unclassified",
+    "message": "Where are your branch locations"
+  },
+  {
+    "category": "unclassified",
+    "message": "I have a general question about your services"
+  },
+  {
+    "category": "unclassified",
+    "message": "Can I speak to a customer care agent"
+  },
+  {
+    "category": "unclassified",
+    "message": "Please share information about your opening hours"
+  }
+]

@@ -14,6 +14,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from .triage import TicketValidationError, triage
+from .ml_classifier import advise
 from .storage_demo.storage import metadata, save_classification, get_classification
 
 
@@ -30,6 +31,16 @@ class TriageResponse(BaseModel):
     priority: Literal["high", "normal"]
     queue: Literal["human_review", "payments", "account_support"]
     requires_human_review: bool
+    reason: str
+
+
+class ModelAdviceResponse(BaseModel):
+    baseline: TriageResponse
+    model_category: Literal["security", "payment", "account_access", "unclassified"] | None
+    model_score: float | None = Field(ge=0, le=1)
+    known_terms: int = Field(ge=0)
+    suggested_category: Literal["security", "payment", "account_access", "unclassified"]
+    requires_human_review: Literal[True]
     reason: str
 
 
@@ -111,6 +122,19 @@ def route_ticket(ticket: TicketRequest, request: Request):
         except SQLAlchemyError:
             raise HTTPException(status_code=503, detail="Storage unavailable.") from None
     return result
+
+
+@app.post(
+    "/tickets/triage/assist",
+    response_model=ModelAdviceResponse,
+    responses={422: {"model": ErrorResponse, "description": "Invalid ticket payload."}},
+)
+def assist_ticket(ticket: TicketRequest):
+    """Advisory ML classification; never dispatches or stores a ticket."""
+    try:
+        return advise(ticket.model_dump())
+    except TicketValidationError:
+        raise HTTPException(status_code=422, detail="Invalid ticket payload.") from None
 
 
 @app.get(
